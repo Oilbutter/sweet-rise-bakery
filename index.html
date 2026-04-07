@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sweet Rise Bakery</title>
+
+<meta name="description" content="Sweet Rise Bakery offers fresh bread, cakes and pastries made locally.">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Sweet Rise Bakery</h1>
+
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <h2>Freshly Baked Every Day</h2>
+    <p>Enjoy delicious bread, cakes and pastries made with quality ingredients.</p>
+
+    <button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        View Our Products
+    </button>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products">
+<h2>Featured Products</h2>
+
+<div class="product-container">
+
+<div class="product">
+<img src="Bread.webp" alt="Fresh baked bread">
+<h3>Fresh Bread</h3>
+<p>Soft and warm homemade bread baked daily.</p>
+</div>
+
+<div class="product">
+<img src="Chocalate Cake.webp" alt="Chocolate cake">
+<h3>Chocolate Cake</h3>
+<p>Rich and delicious cakes perfect for any occasion.</p>
+</div>
+
+<div class="product">
+<img src="pastries.webp" alt="Pastries">
+<h3>Pastries</h3>
+<p>Light and flaky pastries made with care.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+<h2>About Sweet Rise Bakery</h2>
+
+<p>
+Sweet Rise Bakery provides freshly baked goods using high-quality ingredients.
+Our mission is to deliver delicious products while ensuring customer satisfaction.
+</p>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<h2>Place Your Order Today</h2>
+
+<button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+Contact Us
+</button>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact" class="form-section">
+<h2>Contact Us</h2>
+
+<form id="contactForm">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="email" id="email" placeholder="Your Email" required>
+
+<input type="text" id="phone" placeholder="Phone Number" required>
+
+<textarea id="message" placeholder="Your Message" required></textarea>
+
+<button type="submit">Submit</button>
+
+<p id="error"></p>
+
+</form>
+
+<p class="note">
+This form is for demonstration purposes only. No real messages will be sent.
+</p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>Sweet Rise Bakery</p>
+<p>Email: sweetrise@email.com</p>
+<p>Phone: 868-000-0000</p>
+
+<p class="note">
+This website is a prototype created for educational purposes. Contact details are not real.
+</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let phone = document.getElementById("phone").value;
+let error = document.getElementById("error");
+
+if(name === "" || email === "" || phone === ""){
+    e.preventDefault();
+    error.innerText = "Please fill in all fields";
+}
+else if(!email.includes("@")){
+    e.preventDefault();
+    error.innerText = "Enter a valid email";
+}
+else{
+    alert("Form submitted successfully!");
+}
+});
+</script>
+
+</body>
+</html>
